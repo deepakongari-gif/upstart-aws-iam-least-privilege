@@ -1,0 +1,22 @@
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadApplicationLogEvents",
+      "Effect": "Allow",
+      "Action": [
+        "logs:GetLogEvents"
+      ],
+      "Resource": "arn:aws:logs:ap-south-1:YOUR_ACCOUNT_ID:log-group:/student-management/app:log-stream:application"
+    },
+    {
+      "Sid": "FilterApplicationLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:FilterLogEvents"
+      ],
+      "Resource": "arn:aws:logs:ap-south-1:YOUR_ACCOUNT_ID:log-group:/student-management/app"
+    }
+  ]
+}
