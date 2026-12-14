@@ -3,14 +3,12 @@
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "AllowAuthorizedDeveloperRole",
+      "Sid": "AllowAccountPrincipalsToAssumeRole",
       "Effect": "Allow",
       "Principal": {
-        "AWS": "arn:aws:iam::YOUR_ACCOUNT_ID:role/AuthorizedDeveloper"
+        "AWS": "arn:aws:iam::074320628422:root"
       },
-      "Action": [
-        "sts:AssumeRole"
-      ]
+      "Action": "sts:AssumeRole"
     }
   ]
 }

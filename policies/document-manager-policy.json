@@ -5,26 +5,19 @@
     {
       "Sid": "ListStudentUploads",
       "Effect": "Allow",
-      "Action": [
-        "s3:ListBucket"
-      ],
-      "Resource": "arn:aws:s3:::YOUR_BUCKET_NAME",
+      "Action": ["s3:ListBucket"],
+      "Resource": "arn:aws:s3:::student-management-docs-deepa-2026",
       "Condition": {
         "StringLike": {
-          "s3:prefix": [
-            "student-uploads/*"
-          ]
+          "s3:prefix": ["student-uploads", "student-uploads/*"]
         }
       }
     },
     {
       "Sid": "ManageStudentUploadFiles",
       "Effect": "Allow",
-      "Action": [
-        "s3:GetObject",
-        "s3:PutObject"
-      ],
-      "Resource": "arn:aws:s3:::YOUR_BUCKET_NAME/student-uploads/*"
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": "arn:aws:s3:::student-management-docs-deepa-2026/student-uploads/*"
     }
   ]
 }

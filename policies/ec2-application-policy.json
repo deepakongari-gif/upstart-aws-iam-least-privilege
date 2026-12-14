@@ -8,10 +8,11 @@
       "Action": [
         "s3:ListBucket"
       ],
-      "Resource": "arn:aws:s3:::YOUR_BUCKET_NAME",
+      "Resource": "arn:aws:s3:::student-management-docs-deepa-2026",
       "Condition": {
         "StringLike": {
           "s3:prefix": [
+            "app-generated",
             "app-generated/*"
           ]
         }
@@ -24,7 +25,7 @@
         "s3:GetObject",
         "s3:PutObject"
       ],
-      "Resource": "arn:aws:s3:::YOUR_BUCKET_NAME/app-generated/*"
+      "Resource": "arn:aws:s3:::student-management-docs-deepa-2026/app-generated/*"
     },
     {
       "Sid": "CreateApplicationLogStream",
@@ -32,7 +33,7 @@
       "Action": [
         "logs:CreateLogStream"
       ],
-      "Resource": "arn:aws:logs:ap-south-1:YOUR_ACCOUNT_ID:log-group:/student-management/app"
+      "Resource": "arn:aws:logs:ap-south-1:074320628422:log-group:/student-management/app:*"
     },
     {
       "Sid": "PublishApplicationLogs",
@@ -40,8 +41,7 @@
       "Action": [
         "logs:PutLogEvents"
       ],
-      "Resource": "arn:aws:logs:ap-south-1:YOUR_ACCOUNT_ID:log-group:/student-management/app:log-stream:application"
+      "Resource": "arn:aws:logs:ap-south-1:074320628422:log-group:/student-management/app:log-stream:application"
     }
   ]
 }
-

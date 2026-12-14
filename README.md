@@ -1,84 +1,80 @@
-# upstart-aws-iam-least-privilege
-AWS IAM permission policies demonstrating role-based access control and least privilege for a Student Management Web Application.
 
 
- 
+# AWS IAM Least Privilege – Student Management Web Application
+
 ## 1. Project Overview
 
-This project demonstrates AWS Identity and Access Management (IAM) and the Principle of Least Privilege for a Cloud-Based Student Management Web Application.
+This project demonstrates Role-Based Access Control (RBAC) and the Principle of Least Privilege using AWS Identity and Access Management (IAM).
 
-The objective is to provide different levels of access to application services, developers, and document management staff while maintaining security.
-
-## 2. AWS Services Used
-
-- Amazon EC2 – Hosts the web application.
-- Amazon RDS (MySQL) – Stores student information.
-- Amazon S3 – Stores student documents.
-- Amazon CloudWatch – Monitors application logs.
-- Amazon VPC – Provides network isolation.
-- AWS IAM – Controls access to AWS resources.
+The objective is to design separate IAM roles and permission policies for a Student Management Web Application so that each team member and application component receives only the permissions required to perform its responsibilities.
 
 **AWS Region:** Asia Pacific (Mumbai) – ap-south-1
 
-## 3. IAM Permission Policies
+## 2. Application Architecture
+
+The Student Management Web Application uses the following AWS services:
+
+- **Amazon EC2:** Hosts the web application.
+- **Amazon S3:** Stores application-generated documents and student uploads.
+- **Amazon CloudWatch:** Collects and monitors application logs.
+- **AWS IAM:** Controls access to AWS resources through roles and policies.
+
+## 3. IAM Roles and Permissions
+
+Three IAM roles are designed for this application.
 
 ### Role 1: EC2 Application Role
 
-**Purpose:** Allows the application running on EC2 to access application documents and publish application logs.
+**Policy:** `ec2-application-policy.json`
 
-**Permissions:**
-- List objects under the designated S3 prefix.
-- Upload application documents.
-- Download application documents.
-- Publish application logs to a specified CloudWatch log stream.
+**Responsibilities:**
+- List application-generated documents in the designated S3 folder.
+- Read and upload files in the application-generated folder.
+- Create application log streams.
+- Publish application logs to CloudWatch.
 
-**Cannot:**
-- Delete documents.
-- Access other S3 buckets.
-- Modify EC2 or RDS resources.
-- Modify IAM users, roles, or policies.
+**Permissions deliberately not granted:**
+- Cannot delete S3 objects.
+- Cannot access unrelated S3 folders.
+- Cannot delete CloudWatch log streams.
+- Cannot administer IAM users, roles, or policies.
+
+**Trust Policy:** Allows Amazon EC2 to assume this role.
 
 ### Role 2: Developer Read-Only Role
 
-**Purpose:** Allows developers to inspect application logs for troubleshooting.
+**Policy:** `developer-readonly-policy.json`
 
-**Permissions:**
-- Read CloudWatch log events.
-- Filter application log events.
+**Responsibilities:**
+- View application log events.
+- Filter and inspect application logs in CloudWatch.
 
-**Cannot:**
-- Upload, download, or delete student documents.
-- Modify application infrastructure.
-- Create or delete log streams.
-- Modify IAM policies or roles.
+**Permissions deliberately not granted:**
+- Cannot modify or delete application logs.
+- Cannot upload or modify S3 documents.
+- Cannot access or modify IAM configurations.
+- Cannot manage EC2 or RDS resources.
+
+**Trust Policy:** Allows authorized identities in the AWS account to assume this role, subject to their own assume-role permissions.
 
 ### Role 3: Document Manager Role
 
-**Purpose:** Allows authorized staff to manage student documents.
+**Policy:** `document-manager-policy.json`
 
-**Permissions:**
-- List student-upload folders.
-- Upload student documents.
-- Download student documents.
+**Responsibilities:**
+- List student-uploaded documents.
+- Read student-uploaded documents.
+- Upload new student documents.
 
-**Cannot:**
-- Delete student documents.
-- Access application-generated documents.
-- Access other S3 buckets.
-- Modify EC2, RDS, or IAM resources.
+**Permissions deliberately not granted:**
+- Cannot delete student documents.
+- Cannot access the application-generated folder.
+- Cannot modify CloudWatch logs.
+- Cannot administer IAM or other AWS services.
 
-## 4. Least Privilege Implementation
+**Trust Policy:** Allows authorized identities in the AWS account to assume this role, subject to their own assume-role permissions.
 
-The following security practices are implemented:
-
-- Specific IAM actions are used instead of unrestricted wildcard actions.
-- S3 permissions are restricted to designated object prefixes.
-- CloudWatch access is restricted to a specific log group and stream.
-- Different roles are created for different responsibilities.
-- No unnecessary administrative permissions are granted.
-- Trust policies are separated from permission policies.
-
-## 5. Repository Structure
+## 4. Repository Structure
 
 ```text
 upstart-aws-iam-least-privilege/
@@ -96,25 +92,66 @@ upstart-aws-iam-least-privilege/
 └── README.md
 ```
 
-## 6. Configuration Notes
+## 5. Least Privilege Principles Applied
 
-This repository contains policy templates.
+The following security practices are applied:
 
-- YOUR_BUCKET_NAME is a placeholder for the actual S3 bucket name.
-- YOUR_ACCOUNT_ID is a placeholder for the AWS account ID.
-- Resource ARNs must be updated before deployment.
-- The CloudWatch log group and stream must exist before the application uses the policy.
+1. **Role-Based Access Control:** Separate roles are created for different responsibilities.
+2. **Minimum Permissions:** Each role receives only the permissions needed for its tasks.
+3. **Resource-Level Permissions:** Policies restrict access to specific S3 folders and CloudWatch log resources.
+4. **No Wildcard Actions:** Broad wildcard actions such as `s3:*`, `logs:*`, and `iam:*` are avoided.
+5. **Separation of Duties:** Developers, document managers, and application services have different permissions.
+6. **Explicit Restrictions:** Sensitive operations such as deleting documents and managing IAM configurations are not granted.
 
-No live AWS resources were deployed as part of this exercise.
+## 6. Resource Configuration
 
-## 7. Validation
+The policies refer to the following AWS resources:
 
-The JSON policy documents should be validated using AWS IAM Access Analyzer before deployment.
+| Resource | Configuration |
+|---|---|
+| AWS Account ID | 074320628422 |
+| AWS Region | ap-south-1 |
+| S3 Bucket | student-management-docs-deepa-2026 |
+| Application S3 Prefix | app-generated/ |
+| Student Upload Prefix | student-uploads/ |
+| CloudWatch Log Group | /student-management/app |
+| CloudWatch Log Stream | application |
 
-The policies are designed to follow the principle of least privilege by granting only the permissions required for each role.
+The S3 bucket has been created. The CloudWatch log group and log stream must be created before application logging can be used.
 
-## 8. Conclusion
+## 7. How to Use the Policies
 
-This project demonstrates role-based access control using AWS IAM.
+1. Open the AWS Management Console.
+2. Navigate to IAM → Policies.
+3. Create customer-managed policies using the JSON files in the `policies/` folder.
+4. Create IAM roles using the corresponding trust policies in the `trust-policies/` folder.
+5. Attach the matching permission policy to each role.
+6. For the EC2 Application Role, associate the role with the EC2 instance through an instance profile.
+7. Grant only the designated users or roles permission to assume the Developer Read-Only and Document Manager roles.
 
-By separating application, developer, and document management permissions, the design helps protect application resources and student information while reducing unnecessary access.
+## 8. Validation and Testing
+
+The policies should be validated before production use.
+
+- Check JSON syntax in the IAM policy editor.
+- Review policies using AWS IAM Access Analyzer.
+- Verify that permitted actions work as expected.
+- Verify that restricted actions are denied.
+- Confirm that each role can access only its designated resources.
+
+**Implementation Status:** Policy documents and trust policies are prepared. Full role deployment and permission testing are pending.
+
+## 9. Conclusion
+
+This project demonstrates how AWS IAM can be used to implement secure access management through Role-Based Access Control and the Principle of Least Privilege.
+
+By separating application, developer, and document-management responsibilities, the design reduces unnecessary permissions and helps protect application resources and student documents.
+
+---
+
+**Project:** UpStart Interns – Task 02  
+**Topic:** AWS IAM and Least Privilege  
+**Application:** Student Management Web Application
+
+
+ 
