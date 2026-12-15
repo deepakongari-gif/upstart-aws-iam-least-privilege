@@ -1,5 +1,3 @@
-
-
 # AWS IAM Least Privilege – Student Management Web Application
 
 ## 1. Project Overview
@@ -131,15 +129,28 @@ The S3 bucket has been created. The CloudWatch log group and log stream must be 
 
 ## 8. Validation and Testing
 
-The policies should be validated before production use.
+All three customer-managed policies were checked using the AWS IAM policy editor.
 
-- Check JSON syntax in the IAM policy editor.
-- Review policies using AWS IAM Access Analyzer.
+**Policy validation results:**
+
+| Policy | Security findings | Errors | Warnings | Suggestions |
+|---|---:|---:|---:|---:|
+| EC2-Application-Policy | 0 | 0 | 0 | 0 |
+| Developer-ReadOnly-Policy | 0 | 0 | 0 | 0 |
+| Document-Manager-Policy | 0 | 0 | 0 | 0 |
+
+The following validation activities were performed:
+
+- Checked JSON syntax in the IAM policy editor.
+- Reviewed the policy validation results.
+- Confirmed that all three policies showed zero reported findings.
+
+**Further testing:**
 - Verify that permitted actions work as expected.
 - Verify that restricted actions are denied.
 - Confirm that each role can access only its designated resources.
 
-**Implementation Status:** Policy documents and trust policies are prepared. Full role deployment and permission testing are pending.
+**Implementation Status:** Three customer-managed permission policies and three IAM roles have been created. The matching policies have been attached, trust relationships have been checked, and all three policies show zero findings in the IAM policy editor. Full application integration and runtime permission testing are pending.
 
 ## 9. Conclusion
 
@@ -152,6 +163,3 @@ By separating application, developer, and document-management responsibilities, 
 **Project:** UpStart Interns – Task 02  
 **Topic:** AWS IAM and Least Privilege  
 **Application:** Student Management Web Application
-
-
- 
