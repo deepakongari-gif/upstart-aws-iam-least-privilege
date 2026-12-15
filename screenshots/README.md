@@ -1,13 +1,3 @@
-## Project Screenshots
+# Project Screenshots
 
-### IAM Policies
-![IAM Policies](./screenshots/IAM%20Policies.png)
-
-### IAM Roles
-![IAM Roles](./screenshots/IAM%20Roles.png)
-
-### Amazon S3 Bucket
-![S3 Bucket](./screenshots/S3%20bucket.png)
-
-### Amazon CloudWatch
-![CloudWatch](./screenshots/CloudWatch.png)
+This folder contains screenshots of the AWS IAM policies, IAM roles, S3 bucket structure, and CloudWatch logging configuration.
