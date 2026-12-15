@@ -163,3 +163,99 @@ By separating application, developer, and document-management responsibilities, 
 **Project:** UpStart Interns – Task 02  
 **Topic:** AWS IAM and Least Privilege  
 **Application:** Student Management Web Application
+## 1. Project Overview
+
+This project demonstrates Role-Based Access Control (RBAC) and the Principle of Least Privilege using AWS Identity and Access Management (IAM).
+
+The objective is to create separate IAM roles and permission policies for different users and application components so that each receives only the permissions required for its responsibilities.
+
+**AWS Region:** Asia Pacific (Mumbai) – `ap-south-1`
+
+## 2. AWS Services Used
+
+- **AWS IAM:** Creates roles and manages permissions.
+- **Amazon EC2:** Represents the application server.
+- **Amazon S3:** Stores application-generated documents and student uploads.
+- **Amazon CloudWatch:** Stores and monitors application logs.
+
+## 3. IAM Roles and Permissions
+
+| IAM Role | Responsibility |
+|---|---|
+| EC2-Application-Role | Allows the application to access application-generated documents and publish logs. |
+| Developer-ReadOnly-Role | Allows developers to view application logs. |
+| Document-Manager-Role | Allows document managers to access student-uploaded documents. |
+
+## 4. IAM Policies Created
+
+1. `EC2-Application-Policy`
+2. `Developer-ReadOnly-Policy`
+3. `Document-Manager-Policy`
+
+Each role has its corresponding customer-managed policy attached.
+
+## 5. S3 Bucket Configuration
+
+**Bucket Name:** `student-management-docs-deepa-2026`
+
+Folders created:
+- `app-generated`
+- `student-uploads`
+
+Sample files were uploaded to both folders.
+
+## 6. CloudWatch Configuration
+
+**Log Group:** `/student-management/app`
+
+**Log Stream:** `application`
+
+A sample test log event was created to demonstrate application logging.
+
+## 7. Least Privilege Implementation
+
+- Separate IAM roles for different responsibilities.
+- Restricted S3 access to specific folder paths.
+- Read-only permissions for developers.
+- Limited CloudWatch logging permissions for the application.
+- No unnecessary administrative permissions granted.
+
+## 8. Policy Validation
+
+All three IAM policies were checked using the AWS IAM policy editor.
+
+| Policy | Errors | Warnings | Suggestions |
+|---|---:|---:|---:|
+| EC2-Application-Policy | 0 | 0 | 0 |
+| Developer-ReadOnly-Policy | 0 | 0 | 0 |
+| Document-Manager-Policy | 0 | 0 | 0 |
+
+**Note:** Runtime permission testing remains incomplete because the IAM Policy Simulator reported an AWS Organizations restriction.
+
+## 9. Project Screenshots
+
+### IAM Policies
+![IAM Policies](screenshots/IAM%20Policies.png)
+
+### IAM Roles
+![IAM Roles](screenshots/IAM%20Roles.png)
+
+### Amazon S3 Bucket
+![S3 Bucket](screenshots/S3%20bucket.png)
+
+### Amazon CloudWatch
+![CloudWatch](screenshots/CloudWatch.png)
+
+## 10. Implementation Status
+
+- [x] Created three IAM policies.
+- [x] Created three IAM roles.
+- [x] Attached matching policies to roles.
+- [x] Configured trust relationships.
+- [x] Created S3 bucket and folders.
+- [x] Uploaded sample files.
+- [x] Created CloudWatch log group and stream.
+- [x] Added a test log event.
+- [x] Uploaded project screenshots to GitHub.
+- [ ] Complete runtime permission testing.
+- [ ] Integrate IAM roles with the application.
